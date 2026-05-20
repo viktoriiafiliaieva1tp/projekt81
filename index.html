@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularz</title>
+</head>
+<body>
+    <form>
+        <input type="text" name="imie" id="imie" placeholder="Podaj imię"><br>
+        <label for="radio" name="plec">Wybierz pleć:</label><br>
+        <input type="radio" name="plec" id="m" value="m">Mężczyzna<br>
+        <input type="radio" name="plec" id="k" value="k">Kobieta
+        <h1>Oblicz miesięczną ratę</h1>
+        <label for="react">
+            <input type="checkbox" name="react" id="react">Kurs React.js
+        </label><br>
+
+        <label for="javascript">
+            <input type="checkbox" name="javascript" id="javascript">Kurs JavaScript
+        </label><br>
+
+        <label for="raty">Liczba rat:</label>
+        <input type="number"  id="raty" name="raty"><br><br>
+        <select id="miasto">
+            <option value="Warszawie">Warszawa</option>
+            <option value="Katowicach">Katowice</option>
+            <option value="Gdańsku">Gdańsk</option>
+        </select><br>
+
+        <input type="submit" value="Oblicz" onclick="oblicz()">
+        <div id="powitanie"></div>
+        <div id="wynik"></div>
+    </form>
+    <script>
+        function oblicz() {
+            let imie = document.getElementById("imie").value.trim();
+            let plecRadio = document.querySelector('input[name="plec"]:checked');
+            let plec = plecRadio ? (plecRadio.value === "k" ? "kob" : plecRadio.value) : "nie wybrano";
+            let powitanie = document.getElementById("powitanie");
+            let liczbarat = document.getElementById("raty").value;
+            let kursreact = document.getElementById("react").checked;
+            let kursjs = document.getElementById("javascript").checked;
+            let wynik = document.getElementById("wynik");
+            let kwota = 0;
+            let miasto = document.getElementById("miasto").value;
+
+            if (kursreact.checked) {
+                kwota += 5000;
+            }
+            if (kursjs.checked) {
+                kwota += 3000;
+            }
+
+            let rata = kwota / liczbarat;
+            wynik.innerHTML = "Koszt całkowity: " + kwota + " zł. Płacisz " + liczbarat + " rat po " + rata + "zł";
+
+
+
+        }
+    </script>
+    
+</body>
+</html>
